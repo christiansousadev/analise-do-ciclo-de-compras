@@ -1,0 +1,4 @@
+pedido_id,etapa_atual,aprovacao_h,despacho_h,entrega_h,conferencia_h,total_h
+P100,ENCERRADO,4.0,1.0,20.0,1.0,26.0
+P101,ENCERRADO,24.0,1.0,5.0,1.0,31.0
+P102,APROVADO,1.0,,,,
