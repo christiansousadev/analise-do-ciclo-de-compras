@@ -1,33 +1,50 @@
-# Análise do ciclo de compras
+# Purchase order cycle analysis
 
-Onde um pedido demorou mais? Esta ferramenta reconstrói eventos de compra fora de ordem, mede quatro intervalos em horas corridas e identifica o pedido que explica cada demora. Os três pedidos do exemplo são fictícios.
+[![Ler em português (PT-BR)](docs/readme-pt-br.svg)](README.pt-BR.md)
 
-## Executar e testar
+**Where did the extra five hours go?** P101 closed in 31 hours, compared with 26 for P100. Delivery was actually 15 hours faster. The difference came from an extra 20 hours waiting for approval.
 
-Na raiz deste projeto, com Python 3.12 ou superior:
+This Python CLI reconstructs out-of-order purchasing events and measures elapsed hours between milestones. All three orders are fictional. SQLite runs in memory and the application requires only the Python standard library at runtime.
 
-```powershell
+![Elapsed hours by stage for P100 and P101, with one hour recorded for the open order P102](docs/report.svg)
+
+*The bars show the stage durations in [pedidos.csv](esperado/pedidos.csv). Blank intervals are still pending.*
+
+## Run it locally
+
+Use Python 3.12 or later. In PowerShell, start in the repository root. The editable install includes the development tools.
+
+~~~powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m ciclo_compras --eventos dados/exemplo/eventos.csv --saida saidas/demo
 Get-Content saidas/demo/pedidos.csv
-.\.venv\Scripts\python.exe -m pytest
-```
+Get-Content saidas/demo/resumo.csv
+.\.venv\Scripts\python.exe -m pytest -q
+~~~
 
-O módulo usa SQLite em memória e a biblioteca padrão em execução. Para testar sem instalar dependências, no PowerShell use `$env:PYTHONPATH="src"` e `python -m unittest discover -s tests`.
+For an offline run without installing dependencies, set `$env:PYTHONPATH = "src"` in the current PowerShell session. Run the same module with `python` and use `python -m unittest discover -s tests` for the tests.
 
-## Como ler os relatórios
+## Read the three reports
 
-| Pedido | Situação | Resultado |
-|---|---|---|
-| P100 | Encerrado | 26 horas, das quais 20 na entrega |
-| P101 | Encerrado | 31 horas, das quais 24 na aprovação |
-| P102 | Aprovado | 1 hora para aprovar, ainda aberto |
+Each run replaces the CSVs in the selected output directory. Compare them with the [reference files](esperado/).
 
-`resumo.csv` considera pedidos encerrados para calcular médias. A aprovação leva 14 horas em média, a entrega 12,5 e a mediana total é 28,5. O diretório `esperado/` contém as três saídas de referência. A etapa de conferência mede o tempo do recebimento até o encerramento.
+| File | What to inspect |
+|---|---|
+| `pedidos.csv` | Stage durations for each valid order. P102 has reached `APROVADO` and has no total yet. |
+| `resumo.csv` | Two closed orders and one open order. Average approval takes 14 h, average delivery takes 12.5 h and the median cycle is 28.5 h. |
+| `inconsistencias.csv` | Order ID, source line and reason for each problem. The supplied input produces only the header. |
 
-## Reproduzir outro cenário
+Only completed orders contribute to averages and the median. The four intervals cover approval, dispatch, delivery and final verification. Verification starts on receipt and ends when the order closes. Durations include nights and weekends.
 
-Copie `dados/exemplo/eventos.csv` e acrescente uma linha por marco com novo identificador de evento, ID do pedido e instante ISO 8601 com fuso. Use a sequência ABERTO, APROVADO, ENVIADO, RECEBIDO, ENCERRADO. Um prefixo válido representa um pedido em andamento. IDs idênticos são deduplicados. Conflitos ou saltos excluem o pedido da análise e aparecem com a linha de origem em `inconsistencias.csv`. Passe o caminho da cópia em `--eventos`.
+## Try a different event stream
 
-O carregador e a CLI estão em `src/ciclo_compras/`. A consulta que mede os intervalos fica em `sql/intervalos.sql` dentro desse pacote. Cada execução regrava os três relatórios na pasta escolhida.
+1. Copy [eventos.csv](dados/exemplo/eventos.csv) and keep its header. Supply a unique `evento_id`, a `pedido_id`, an `etapa` and a timezone-aware ISO 8601 timestamp in `ocorrido_em`.
+2. Use the sequence `ABERTO → APROVADO → ENVIADO → RECEBIDO → ENCERRADO`. A valid prefix represents an open order. File order does not matter.
+3. Remove the approval event from a completed order and pass the new file to `--eventos`. The order should move to the exception report.
+
+The [loader](src/ciclo_compras/__main__.py) collapses repeated event IDs with the same data. Conflicting IDs or gaps exclude the affected orders. The [SQL query](src/ciclo_compras/sql/intervalos.sql) calculates durations. The [tests](tests/test_ciclo.py) compare the reports with the references and exercise conflicts and missing stages.
+
+---
+
+[**Developer Christian Sousa**](https://christiansousa.dev)

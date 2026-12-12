@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="442" viewBox="0 0 1200 442" font-family="Segoe UI, Arial, sans-serif"><title>P101 spent 24 of its 31 hours waiting for approval</title>
+<rect x="0" y="0" width="1200" height="442" fill="#F5F8FA" rx="16"/>
+<rect x="0" y="0" width="1200" height="98" fill="#142B3F" rx="0"/>
+<text x="38" y="36" text-anchor="start" font-size="17" font-weight="700" fill="#90E4D7">DEMO REPORT</text>
+<text x="1162" y="36" text-anchor="end" font-size="18" font-weight="400" fill="#CAE0ED">pedidos.csv  /  resumo.csv</text>
+<text x="38" y="77" text-anchor="start" font-size="32" font-weight="700" fill="white">P101 spent 24 of its 31 hours waiting for approval</text>
+<rect x="155" y="128" width="18" height="18" fill="#087B69" rx="4"/>
+<text x="183" y="145" text-anchor="start" font-size="22" font-weight="400" fill="#142B3F">Approval</text>
+<rect x="385" y="128" width="18" height="18" fill="#B26A19" rx="4"/>
+<text x="413" y="145" text-anchor="start" font-size="22" font-weight="400" fill="#142B3F">Dispatch</text>
+<rect x="615" y="128" width="18" height="18" fill="#2361B6" rx="4"/>
+<text x="643" y="145" text-anchor="start" font-size="22" font-weight="400" fill="#142B3F">Delivery</text>
+<rect x="845" y="128" width="18" height="18" fill="#7452AF" rx="4"/>
+<text x="873" y="145" text-anchor="start" font-size="22" font-weight="400" fill="#142B3F">Verification</text>
+<text x="38" y="205" text-anchor="start" font-size="24" font-weight="700" fill="#142B3F">P100</text>
+<rect x="155" y="174" width="837" height="45" fill="#E2E9EF" rx="4"/>
+<rect x="155" y="174" width="108" height="45" fill="#087B69" rx="3"/>
+<text x="209.0" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="white">4 h</text>
+<rect x="263" y="174" width="27" height="45" fill="#B26A19" rx="3"/>
+<text x="276.5" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text>
+<rect x="290" y="174" width="540" height="45" fill="#2361B6" rx="3"/>
+<text x="560.0" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="white">20 h</text>
+<rect x="830" y="174" width="27" height="45" fill="#7452AF" rx="3"/>
+<text x="843.5" y="204" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text>
+<text x="1158" y="205" text-anchor="end" font-size="23" font-weight="700" fill="#142B3F">26 h</text>
+<text x="38" y="270" text-anchor="start" font-size="24" font-weight="700" fill="#142B3F">P101</text>
+<rect x="155" y="239" width="837" height="45" fill="#E2E9EF" rx="4"/>
+<rect x="155" y="239" width="648" height="45" fill="#087B69" rx="3"/>
+<text x="479.0" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="white">24 h</text>
+<rect x="803" y="239" width="27" height="45" fill="#B26A19" rx="3"/>
+<text x="816.5" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text>
+<rect x="830" y="239" width="135" height="45" fill="#2361B6" rx="3"/>
+<text x="897.5" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="white">5 h</text>
+<rect x="965" y="239" width="27" height="45" fill="#7452AF" rx="3"/>
+<text x="978.5" y="269" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text>
+<text x="1158" y="270" text-anchor="end" font-size="23" font-weight="700" fill="#142B3F">31 h</text>
+<text x="38" y="335" text-anchor="start" font-size="24" font-weight="700" fill="#142B3F">P102</text>
+<rect x="155" y="304" width="837" height="45" fill="#E2E9EF" rx="4"/>
+<rect x="155" y="304" width="27" height="45" fill="#087B69" rx="3"/>
+<text x="168.5" y="334" text-anchor="middle" font-size="21" font-weight="700" fill="white">1</text>
+<text x="1158" y="335" text-anchor="end" font-size="23" font-weight="700" fill="#142B3F">In progress</text>
+<rect x="38" y="378" width="1124" height="1" fill="#DDE6EB" rx="0"/>
+<text x="38" y="415" text-anchor="start" font-size="22" font-weight="400" fill="#54697C">Closed orders only</text>
+<text x="1160" y="415" text-anchor="end" font-size="24" font-weight="700" fill="#087B69">Median cycle    28.5 h</text>
+</svg>
